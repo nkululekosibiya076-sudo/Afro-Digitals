@@ -1,0 +1,6 @@
+{
+  "name": "Afro Digitals",
+  "description": "An artisanal digital marketplace celebrating independent African and diaspora illustrators, type designers, 3D studios, and creative pattern makers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

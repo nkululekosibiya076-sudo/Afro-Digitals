@@ -1,0 +1,406 @@
+{
+  "entities": {
+    "Shop": {
+      "title": "Shop",
+      "description": "An independent creator digital storefront on Afro Digitals.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "region": { "type": "string", "enum": ["SA", "West Africa", "East Africa", "Global Diaspora"] },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "announcement": { "type": "string", "maxLength": 400 },
+        "story": { "type": "string", "maxLength": 2000 },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "totalSales": { "type": "integer" },
+        "followers": { "type": "integer" },
+        "responseTime": { "type": "string", "maxLength": 60 },
+        "joinedYear": { "type": "integer" },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "bannerPattern": { "type": "string", "maxLength": 50 },
+        "coverMediaUrl": { "type": "string", "maxLength": 350000 },
+        "coverMediaType": { "type": "string", "enum": ["", "image", "video"] },
+        "coverPosterUrl": { "type": "string", "maxLength": 150000 },
+        "avatarUrl": { "type": "string", "maxLength": 250000 },
+        "pinnedProductIds": { "type": "array" },
+        "acceptedPaymentMethods": { "type": "array" },
+        "payoutCurrency": { "type": "string", "enum": ["USD", "ZAR", "NGN", "GHS", "KES", "UGX", "TZS", "RWF"] },
+        "connectedAccounts": { "type": "array" },
+        "sections": { "type": "array" },
+        "saleDiscountPercent": { "type": "integer" },
+        "saleLabel": { "type": "string", "maxLength": 60 },
+        "saleEndsAt": { "type": "string", "maxLength": 32 },
+        "bundleDiscountMinQty": { "type": "integer" },
+        "bundleDiscountPercent": { "type": "integer" },
+        "policies": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "slug", "name", "ownerName", "location", "region", "tagline", "createdAt", "updatedAt"]
+    },
+    "ShopPayoutSettings": {
+      "title": "ShopPayoutSettings",
+      "description": "Private payment & settlement configuration for a shop owner.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "payoutMethod": { "type": "string", "enum": ["Yoco", "Yoco Checkout", "Yoco + Local Bank", "Yoco & Local Bank", "Local Bank Transfer"] },
+        "settlementCurrency": { "type": "string", "enum": ["USD", "ZAR", "NGN", "GHS", "KES", "UGX", "TZS", "RWF"] },
+        "accountLabel": { "type": "string", "maxLength": 120 },
+        "mobileMoneyNumber": { "type": "string", "maxLength": 40 },
+        "merchantCode": { "type": "string", "maxLength": 80 },
+        "yocoPublicKey": { "type": "string", "maxLength": 120 },
+        "yocoCheckoutUrl": { "type": "string", "maxLength": 300 },
+        "bankName": { "type": "string", "maxLength": 100 },
+        "bankCountry": { "type": "string", "maxLength": 60 },
+        "bankBranchCode": { "type": "string", "maxLength": 40 },
+        "bankAccountHolder": { "type": "string", "maxLength": 100 },
+        "bankAccountLast4": { "type": "string", "maxLength": 10 },
+        "bankAccountType": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "payoutMethod", "settlementCurrency", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A digital product listing published by a creator shop.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "shopSection": { "type": "string", "maxLength": 60 },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "listingCurrency": { "type": "string", "enum": ["USD", "ZAR", "NGN", "GHS", "KES", "UGX", "TZS", "RWF"] },
+        "regionalPrices": { "type": "object" },
+        "imageUrl": { "type": "string", "maxLength": 450000 },
+        "thumbnails": { "type": "array" },
+        "previewVideoUrl": { "type": "string", "maxLength": 500 },
+        "previewVideoPosterUrl": { "type": "string", "maxLength": 150000 },
+        "previewAudioUrl": { "type": "string", "maxLength": 500 },
+        "audioBpm": { "type": "integer" },
+        "audioKey": { "type": "string", "maxLength": 24 },
+        "previewFontUrl": { "type": "string", "maxLength": 500 },
+        "roomPreviewEnabled": { "type": "boolean" },
+        "artworkTheme": { "type": "string", "maxLength": 60 },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "favoritesCount": { "type": "integer" },
+        "salesCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "bagAddsCount": { "type": "integer" },
+        "fileFormats": { "type": "array" },
+        "fileSize": { "type": "string", "maxLength": 40 },
+        "dimensions": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "highlights": { "type": "array" },
+        "tags": { "type": "array" },
+        "personalizable": { "type": "boolean" },
+        "personalizationPrompt": { "type": "string", "maxLength": 200 },
+        "deliverableType": { "type": "string", "enum": ["file_download", "external_link", "digital_service"] },
+        "deliverableUrl": { "type": "string", "maxLength": 500 },
+        "deliverableFileUrl": { "type": "string", "maxLength": 250 },
+        "deliverableFileName": { "type": "string", "maxLength": 160 },
+        "deliverableFileSize": { "type": "string", "maxLength": 40 },
+        "deliverableNote": { "type": "string", "maxLength": 1000 },
+        "assetVersion": { "type": "integer" },
+        "assetUpdatedAt": { "type": "string", "maxLength": 40 },
+        "serviceTurnaround": { "type": "string", "maxLength": 120 },
+        "variations": { "type": "array" },
+        "availableSlots": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "paused"] },
+        "bestseller": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "ownerUid", "title", "category", "price", "description", "status", "createdAt", "updatedAt"]
+    },
+    "ProductDeliverablePrivate": {
+      "title": "ProductDeliverablePrivate",
+      "description": "Gated raw deliverable download path or external access URL restricted to listing owner and verified buyers.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "deliverableUrl": { "type": "string", "maxLength": 500 },
+        "deliverableFileUrl": { "type": "string", "maxLength": 250 },
+        "deliverableFileName": { "type": "string", "maxLength": 160 },
+        "deliverableFileSize": { "type": "string", "maxLength": 40 },
+        "deliverableNote": { "type": "string", "maxLength": 1000 },
+        "assetVersion": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "shopId", "updatedAt"]
+    },
+    "Entitlement": {
+      "title": "Entitlement",
+      "description": "Buyer entitlement granting private deliverable & future version update access after order creation.",
+      "type": "object",
+      "properties": {
+        "buyerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerUid", "productId", "orderId", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Buyer rating and review on a digital product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorLocation": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "purchasedLicense": { "type": "string", "enum": ["Personal", "Commercial", "Extended"] },
+        "verifiedPurchase": { "type": "boolean" },
+        "photoUrl": { "type": "string", "maxLength": 250000 },
+        "sellerReply": { "type": "string", "maxLength": 800 },
+        "sellerReplyDate": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "shopId", "authorUid", "authorName", "rating", "comment", "purchasedLicense", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Shop discount promo code.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9_-]+$" },
+        "discountPercent": { "type": "integer" },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "active": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountPercent", "shopId", "ownerUid", "active", "createdAt"]
+    },
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Private collector preferences, profile fields, favorites, followed studios, and bag.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "preferredCurrency": { "type": "string", "enum": ["USD", "ZAR", "NGN", "GHS", "KES", "UGX", "TZS", "RWF"] },
+        "favorites": { "type": "array" },
+        "followedShopIds": { "type": "array" },
+        "likedReelIds": { "type": "array" },
+        "likedCommentIds": { "type": "array" },
+        "collections": { "type": "array" },
+        "cart": { "type": "array" },
+        "savedForLater": { "type": "array" },
+        "notificationsReadAt": { "type": "string", "maxLength": 40 },
+        "profileDisplayName": { "type": "string", "maxLength": 80 },
+        "profileHandle": { "type": "string", "maxLength": 48 },
+        "profileBio": { "type": "string", "maxLength": 220 },
+        "profileLocation": { "type": "string", "maxLength": 80 },
+        "profileWebsite": { "type": "string", "maxLength": 300 },
+        "profileAvatarUrl": { "type": "string", "maxLength": 250000 },
+        "profileBusinessCategory": { "type": "string", "maxLength": 60 },
+        "profileCoverUrl": { "type": "string", "maxLength": 350000 },
+        "profileCoverType": { "type": "string", "enum": ["", "image", "video"] },
+        "profileCoverPosterUrl": { "type": "string", "maxLength": 150000 },
+        "profileSetupComplete": { "type": "boolean" },
+        "onboardingComplete": { "type": "boolean" },
+        "onboardingPrefs": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "preferredCurrency", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Completed digital purchase order.",
+      "type": "object",
+      "properties": {
+        "buyerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sellerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "buyerEmail": { "type": "string", "maxLength": 160 },
+        "paymentProvider": { "type": "string", "maxLength": 60 },
+        "paymentReference": { "type": "string", "maxLength": 120 },
+        "currency": { "type": "string", "maxLength": 10 },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "platformFee": { "type": "number" },
+        "sellerNet": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["Confirmed — Instant Download Ready"] },
+        "fulfillmentStatus": { "type": "string", "enum": ["instant_ready", "pending_brief", "in_progress", "proof_submitted", "delivered"] },
+        "deliveredFileUrl": { "type": "string", "maxLength": 300 },
+        "deliveredFileName": { "type": "string", "maxLength": 160 },
+        "deliveredNote": { "type": "string", "maxLength": 1000 },
+        "proofImageUrl": { "type": "string", "maxLength": 350000 },
+        "proofNote": { "type": "string", "maxLength": 600 },
+        "revisionRequestNote": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerUid", "sellerUid", "orderNumber", "buyerEmail", "paymentProvider", "currency", "total", "status", "items", "createdAt"]
+    },
+    "Reel": {
+      "title": "Reel",
+      "description": "Creator recorded or uploaded short showcase video reel.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "creatorHandle": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "creatorAvatarUrl": { "type": "string", "maxLength": 250000 },
+        "title": { "type": "string", "maxLength": 100 },
+        "caption": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "location": { "type": "string", "maxLength": 80 },
+        "visibility": { "type": "string", "enum": ["everyone", "followers", "private"] },
+        "allowComments": { "type": "boolean" },
+        "videoUrl": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "posterUrl": { "type": "string", "maxLength": 150000 },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "creatorName", "creatorHandle", "caption", "videoUrl", "createdAt", "updatedAt"]
+    },
+    "ReelComment": {
+      "title": "ReelComment",
+      "description": "Comment or reply on an Afro Digitals creator reel, supporting @mentions and stickers.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorHandle": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorAvatarUrl": { "type": "string", "maxLength": 250000 },
+        "text": { "type": "string", "maxLength": 500 },
+        "stickerId": { "type": "string", "maxLength": 40 },
+        "mentions": { "type": "array" },
+        "replyToId": { "type": "string", "maxLength": 128 },
+        "replyToHandle": { "type": "string", "maxLength": 60 },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "authorHandle", "text", "likesCount", "createdAt", "updatedAt"]
+    },
+    "PublicCollection": {
+      "title": "PublicCollection",
+      "description": "Shareable curated digital moodboard published by a creator or collector.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ownerHandle": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "ownerAvatarUrl": { "type": "string", "maxLength": 250000 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "productIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ownerName", "ownerHandle", "title", "productIds", "createdAt", "updatedAt"]
+    },
+    "MessageThread": {
+      "title": "MessageThread",
+      "description": "Conversation thread between a buyer and a shop creator.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "buyerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sellerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "lastSenderUid": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "buyerUid", "sellerUid", "subject", "updatedAt"]
+    },
+    "ThreadMessage": {
+      "title": "ThreadMessage",
+      "description": "Individual message inside a buyer-seller thread, with optional sticker, product share card, or emoji reaction.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderRole": { "type": "string", "enum": ["buyer", "seller"] },
+        "text": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "stickerId": { "type": "string", "maxLength": 40 },
+        "sharedProductId": { "type": "string", "maxLength": 128 },
+        "reaction": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderRole", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/Shop" },
+      "description": "Publicly discoverable creator shops."
+    },
+    "/shops/{shopId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/ShopPayoutSettings" },
+      "description": "Private payment & settlement details restricted to shop owner."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly discoverable digital product listings."
+    },
+    "/products/{productId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/ProductDeliverablePrivate" },
+      "description": "Gated raw digital deliverables restricted to owner and verified buyers."
+    },
+    "/entitlements/{entitlementId}": {
+      "schema": { "$ref": "#/entities/Entitlement" },
+      "description": "Buyer purchase entitlements created upon order checkout."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Public product and shop reviews."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Shop promo codes."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Private collector preferences, favorites, and followed studios."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Completed orders visible only to buyer and seller."
+    },
+    "/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/Reel" },
+      "description": "Publicly discoverable creator showcase reels."
+    },
+    "/reels/{reelId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ReelComment" },
+      "description": "Comments, replies, @mentions, and stickers on creator reels."
+    },
+    "/publicCollections/{collectionId}": {
+      "schema": { "$ref": "#/entities/PublicCollection" },
+      "description": "Publicly shareable digital moodboards."
+    },
+    "/threads/{threadId}": {
+      "schema": { "$ref": "#/entities/MessageThread" },
+      "description": "Buyer-seller message threads."
+    },
+    "/threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ThreadMessage" },
+      "description": "Messages inside a buyer-seller thread."
+    }
+  }
+}
